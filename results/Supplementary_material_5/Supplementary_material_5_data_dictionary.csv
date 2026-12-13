@@ -1,0 +1,16 @@
+﻿Supplementary material,Column,Definition
+5,Taxon,"Species (names of public sequences as recorded in BOLD/GenBank; O. pseudosculda treated as O. sculda), Oeneis sp., or a taxon of another genus."
+5,No. of sequences,Number of sequences of the taxon in the analysis.
+5,No. of sequences (this study),Number of these sequences generated in this study.
+5,Mean intraspecific K2P distance (%),Mean distance between sequences of the taxon. –: only one sequence.
+5,Maximum intraspecific K2P distance (%),Maximum distance between sequences of the taxon. –: only one sequence.
+5,Nearest species,Named Oeneis species yielding the minimum pairwise K2P distance to the taxon. All species with the same minimum distance are listed. Oeneis sp. and the other genera are not used as nearest species.
+5,Minimum interspecific K2P distance (%),Smallest distance between a sequence of the taxon and a sequence of another named Oeneis species.
+5,Median nearest heterospecific K2P distance (%),"For each sequence, the minimum K2P distance to any sequence of another named Oeneis species was calculated; the median of these values over the sequences of the taxon."
+5,Maximum nearest heterospecific K2P distance (%),The maximum of the same values.
+5,Maximum sites compared at minimum distance,"Among the sequence pairs giving the minimum interspecific distance, the largest number of sites compared."
+5,Barcode gap,"Yes: the minimum interspecific distance exceeds the maximum intraspecific distance. No: it is equal to or smaller. –: only one sequence, or not a named Oeneis species."
+5,No. of sequences identical to another species,"Number of sequences showing zero nucleotide differences, across the sites compared, from at least one sequence of another named Oeneis species. Each sequence is counted only once."
+5,Sequences identical to another species (%),"The above number divided by the number of sequences of the taxon, × 100."
+5,Matching species (no. of sequences of this taxon identical to it),Species with identical sequences. Numbers in parentheses are the numbers of sequences of the taxon identical to a sequence of each listed species. A sequence may match more than one species. –: none.
+5,Sites compared in matching pairs (range),Range of the number of sites compared in the identical sequence pairs. –: none.
