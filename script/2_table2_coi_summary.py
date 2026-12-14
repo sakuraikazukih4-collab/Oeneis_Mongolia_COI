@@ -1,17 +1,17 @@
 """Main-text table: COI summary for the Mongolian Oeneis specimens sequenced in this study.
 
 The K2P distances are those calculated with MEGA-CC (Kimura 2-parameter model, pairwise deletion)
-on the alignment of Supplementary material 3 by scripts/Sup_5/co1_distances.py (run it first);
+on the alignment of Supplementary material 3 by script/1_supplementary5_distances.py (run it first);
 BINs and countries come from Supplementary material 2.
-Place this script in scripts.
-Input : results/megacc/K2P.meg (megacc output written by co1_distances.py)
+Place this script in script/.
+Input : results/megacc/K2P.meg (megacc output written by 1_supplementary5_distances.py)
         data/Supplementary_material_3_alignment.fasta (sequence names)
         data/Supplementary_material_2.xlsx (BIN and Country)
 Output: results/Table_2/Table_2_COI_summary.xlsx (table and its footnote)
 
-Usage : python3 scripts/Table_2/make_table_coi.py
+Usage : python3 script/2_table2_coi_summary.py
 """
-import argparse, json, re
+import argparse, re
 from pathlib import Path
 from collections import Counter
 from openpyxl import Workbook, load_workbook
@@ -38,12 +38,13 @@ for r in sup2:
         country_of[r["BOLD Process ID"]] = r["Country"]
         bin_of[r["BOLD Process ID"]] = "" if r["BIN"] in (None, "–") else r["BIN"]
 
-# ---- sequences (names as in Supplementary material 3, e.g. OESMJ001-26_Oeneis_melissa) ----
+# ---- sequences (names as in Supplementary material 3, e.g. Oeneis_melissa_OESMJ001-26) ----
 names = [l[1:].strip() for l in open(a.alignment, encoding="utf-8") if l.startswith(">")]
 SYN = {"pseudosculda": "sculda"}
 taxa = {}
 for k in names:
-    ident, genus, ep = k.split("_")[:3]
+    parts = k.split("_")                      # e.g. Oeneis_melissa_OESMJ001-26
+    genus, ep, ident = parts[0], parts[1], parts[-1]
     if genus != "Oeneis" or ep == "sp.":
         continue
     taxa[k] = ("Oeneis " + SYN.get(ep, ep), "ThisStudy" if ident.startswith("OESMJ") else "Other")
@@ -54,7 +55,7 @@ def read_meg(path):
     names, mat, cols = [], {}, None
     for line in open(path, encoding="utf-8", errors="replace"):
         m = re.match(r"\s*\[\s*(\d+)\]\s*#(.+?)\s*$", line)
-        if m:                                   # [  1] #OESMJ001-26_Oeneis_melissa
+        if m:                                   # [  1] #Oeneis_melissa_OESMJ001-26
             names.append(m.group(2))
             continue
         m = re.match(r"\s*\[\s*(\d+(?:\s+\d+)+)\s*\]\s*$", line)
@@ -81,7 +82,7 @@ missing = [k for k in taxa if k not in mnames]
 if missing:
     raise SystemExit(f"Not in the MEGA matrix: {missing[:5]} ... ({len(missing)})")
 
-pid = lambda k: k.split("_")[0]
+pid = lambda k: k.split("_")[-1]
 mongolia = [k for k, v in taxa.items() if v[1] == "ThisStudy" and country_of.get(pid(k)) == "Mongolia"]
 sp_of = {k: taxa[k][0] for k in taxa}
 
@@ -117,8 +118,8 @@ NOTE = (f"n, number of COI-5P sequences; BIN, Barcode Index Number assigned by B
         "Nearest species, species with the minimum interspecific K2P distance (min. inter); "
         "Shared, number of sequences identical to at least one sequence of another species. "
         f"Distances were calculated among the {len(mongolia)} Mongolian sequences of this study "
-        "in the 481-bp COI region used for Fig. 15 (K2P, MEGA12). Results including all "
-        "sequences are given in Supplementary material 5.")
+        "in the 481-bp COI region used for Fig. 15 (K2P, MEGA12). Distances among all 249 "
+        "sequences of Fig. 15 are given in Supplementary material 5.")
 
 EPI = sorted({v[0].split()[1] for v in taxa.values()}, key=len, reverse=True)
 NAME_RE = re.compile(r"(?:\bOeneis|\bO\.) (?:%s)\b|\bOeneis\b" % "|".join(EPI))

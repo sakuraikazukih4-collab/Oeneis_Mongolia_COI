@@ -1,23 +1,23 @@
 """COI distances among all taxa of the phylogenetic analysis (Supplementary material 5).
 
 The K2P distances are calculated with MEGA-CC (megacc; Kimura 2-parameter model, pairwise
-deletion; settings in scripts/K2P_pairwise.mao) on the alignment of Supplementary
+deletion; settings in script/K2P_pairwise.mao) on the alignment of Supplementary
 material 3; this script runs megacc and summarises its distance matrix in one table, one row
 per taxon (all taxa of Fig. 15: Oeneis species, Oeneis sp., and the other genera).
 Nearest species are searched among the named Oeneis species only.
 
-Place this script in scripts
+Place this script in script/.
 Input : data/Supplementary_material_3_alignment.fasta
             the 249 aligned sequences (481 bp) used for Fig. 15
-        scripts/K2P_pairwise.mao       MEGA analysis options
-Output: results/Supplementary_5/megacc/K2P.meg, K2P_summary.txt   (megacc output;
-            K2P.meg is also read by scripts/Table_2/make_table_coi.py)
+        script/K2P_pairwise.mao       MEGA analysis options
+Output: results/megacc/K2P.meg   (megacc output;
+            K2P.meg is also read by script/2_table2_coi_summary.py)
         results/Supplementary_material_5/
           Supplementary_material_5.xlsx                 one table (header in the first row)
           Supplementary_material_5_data_dictionary.csv  (Supplementary material, Column, Definition)
           Supplementary_material_5_description.csv      (Supplementary material, Item, Text)
 
-Usage : python3 scripts/Sup_5/co1_distances.py
+Usage : python3 script/1_supplementary5_distances.py
 """
 import argparse, csv, re, statistics, subprocess
 from pathlib import Path
@@ -43,7 +43,7 @@ REGION = ("481-bp COI region corresponding to positions 1678–2158 of the "
           "O. buddha mitochondrial genome (NC_066987)")
 MIN_SITES = 385
 
-# aligned sequences, named as in Supplementary material 3 (e.g. OESMJ001-26_Oeneis_melissa)
+# aligned sequences, named as in Supplementary material 3 (e.g. Oeneis_melissa_OESMJ001-26)
 seqs, name = {}, None
 for line in open(a.alignment, encoding="utf-8"):
     line = line.strip()
@@ -56,7 +56,8 @@ seqs = {k: "".join(v) for k, v in seqs.items()}
 SYN = {"pseudosculda": "sculda"}
 taxa = {}   # sequence name -> (taxon, sequence, source, named Oeneis species?)
 for k, v in seqs.items():
-    ident, genus, ep = k.split("_")[:3]
+    parts = k.split("_")                      # e.g. Oeneis_melissa_OESMJ001-26
+    genus, ep, ident = parts[0], parts[1], parts[-1]
     src = ("ThisStudy" if ident.startswith("OESMJ")
            else "Public" if re.fullmatch(r"[A-Z]+\d+-\d+", ident) else "Reference")
     if genus == "Oeneis":
@@ -69,7 +70,7 @@ def read_meg(path):
     names, mat, cols = [], {}, None
     for line in open(path, encoding="utf-8", errors="replace"):
         m = re.match(r"\s*\[\s*(\d+)\]\s*#(.+?)\s*$", line)
-        if m:                                   # [  1] #OESMJ001-26_Oeneis_melissa
+        if m:                                   # [  1] #Oeneis_melissa_OESMJ001-26
             names.append(m.group(2))
             continue
         m = re.match(r"\s*\[\s*(\d+(?:\s+\d+)+)\s*\]\s*$", line)
