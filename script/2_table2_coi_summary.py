@@ -114,7 +114,7 @@ HEAD = ["Species", "n", "BIN (n)", "Max. intra (%)",
 TITLE = ("Table 2. COI barcode summary of the Oeneis specimens from Mongolia "
          "sequenced in this study.")
 NOTE = (f"n, number of COI-5P sequences; BIN, Barcode Index Number assigned by BOLD Systems "
-        f"(as of {a.bin_date}; given without the prefix BOLD:; n.a., not assigned); Max. intra, maximum intraspecific K2P distance; "
+        f"(as of {a.bin_date}; given without the prefix \"BOLD:\"; n.a., not assigned); Max. intra, maximum intraspecific K2P distance; "
         "Nearest species, species with the minimum interspecific K2P distance (min. inter); "
         "Shared, number of sequences identical to at least one sequence of another species. "
         f"Distances were calculated among the {len(mongolia)} Mongolian sequences of this study "
